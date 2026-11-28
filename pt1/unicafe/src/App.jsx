@@ -11,9 +11,10 @@ const Button = (props) => (
 // but need to follow instructions to complete the exercise
 const StatisticLine = (props) => {
   return (
-    <>
-      <p>{props.text}: {props.stat.toFixed(props.rounding)}</p>
-    </>
+    <tr>
+      <td>{props.text}</td>
+      <td>{props.stat.toFixed(props.rounding)}</td>
+    </tr>
   )
   
 }
@@ -21,14 +22,16 @@ const StatisticLine = (props) => {
 const Statistics = (props) => {
   if (props.nr !== 0) {
     return (
-      <div id="statistics">
-        <StatisticLine className="fb-count" text="good" stat={props.gd} rounding={0} />
-        <StatisticLine className="fb-count" text="neutral" stat={props.nt} rounding={0} />
-        <StatisticLine className="fb-count" text="bad" stat={props.bd} rounding={0} />
-        <StatisticLine text="ratings given" stat={props.nr} rounding={0} />
-        <StatisticLine text="average rating" stat={props.ar} rounding={2} />
-        <StatisticLine text="percent positive (%)" stat={props.pp} rounding={0} />
-      </div>
+      <table id="statistics">
+        <tbody>
+          <StatisticLine className="fb-count" text="good" stat={props.gd} rounding={0} />
+          <StatisticLine className="fb-count" text="neutral" stat={props.nt} rounding={0} />
+          <StatisticLine className="fb-count" text="bad" stat={props.bd} rounding={0} />
+          <StatisticLine text="ratings given" stat={props.nr} rounding={0} />
+          <StatisticLine text="average rating" stat={props.ar} rounding={2} />
+          <StatisticLine text="percent positive (%)" stat={props.pp} rounding={0} />
+        </tbody>
+      </table>
     )
   }
   else {
