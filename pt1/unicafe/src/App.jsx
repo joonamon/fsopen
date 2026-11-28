@@ -19,10 +19,13 @@ const StatisticLine = (props) => {
 }
 
 const Statistics = (props) => {
-  if (props.nor !== 0) {
+  if (props.nr !== 0) {
     return (
       <div id="statistics">
-        <StatisticLine text="ratings given" stat={props.nor} rounding={0} />
+        <StatisticLine className="fb-count" text="good" stat={props.gd} rounding={0} />
+        <StatisticLine className="fb-count" text="neutral" stat={props.nt} rounding={0} />
+        <StatisticLine className="fb-count" text="bad" stat={props.bd} rounding={0} />
+        <StatisticLine text="ratings given" stat={props.nr} rounding={0} />
         <StatisticLine text="average rating" stat={props.ar} rounding={2} />
         <StatisticLine text="percent positive (%)" stat={props.pp} rounding={0} />
       </div>
@@ -52,10 +55,7 @@ const App = () => {
         <Button onClick={() => setNeutral(neutral+1)} text="neutral" />
         <Button onClick={() => setBad(bad+1)} text="bad" />
       <h1 className="custom-heading">feedback given</h1>
-        <p className="fb-count">good: {good}</p>
-        <p className="fb-count">neutral: {neutral}</p>
-        <p className="fb-count">bad: {bad}</p>
-      <Statistics nor={numberOfRatings} ar={averageRating} pp={percentPositive} />
+        <Statistics gd={good} nt={neutral} bd={bad} nr={numberOfRatings} ar={averageRating} pp={percentPositive} />
     </div>
   )
 }
