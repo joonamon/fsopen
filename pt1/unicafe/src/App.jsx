@@ -7,13 +7,24 @@ const Button = (props) => (
   </button>
 )
 
+// A bit of a dumb refactor since it was already clean before
+// but need to follow instructions to complete the exercise
+const StatisticLine = (props) => {
+  return (
+    <>
+      <p>{props.text}: {props.stat.toFixed(props.rounding)}</p>
+    </>
+  )
+  
+}
+
 const Statistics = (props) => {
   if (props.nor !== 0) {
     return (
       <div id="statistics">
-        <p>ratings given: {props.nor}</p>
-        <p>average rating: {props.ar.toFixed(2)}</p>
-        <p>percent positive: {props.pp.toFixed(0)}%</p>
+        <StatisticLine text="ratings given" stat={props.nor} rounding={0} />
+        <StatisticLine text="average rating" stat={props.ar} rounding={2} />
+        <StatisticLine text="percent positive (%)" stat={props.pp} rounding={0} />
       </div>
     )
   }

@@ -1,3 +1,6 @@
+@import "@fontsource-variable/eb-garamond";
+
+
 /* My very own CSS defaults <3 */
 
 /* 1. Global Body */
@@ -98,7 +101,6 @@ input, textarea, select {
 
 /* WMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWM */
 
-@import "@fontsource-variable/eb-garamond";
 .custom-heading {
   font-family: "EB Garamond Variable", serif;
   font-size: 3rem;
