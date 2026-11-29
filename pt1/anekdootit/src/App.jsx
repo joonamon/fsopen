@@ -23,7 +23,8 @@ const App = () => {
     'Premature optimization is the root of all evil.',
     'Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.',
     'Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when dianosing patients.',
-    'The only way to go fast, is to go well.'
+    'The only way to go fast, is to go well.',
+    'There are two kinds of programming languages in the world, but there are also Python and PHP.'
   ]
   
   const [selected, setSelected] = useState(0)
@@ -45,6 +46,8 @@ const App = () => {
   // Not the most efficient way to do this, but certainly the simplest!
   const bestIndex = votes.indexOf(Math.max(...votes))
   
+  // This could be cleaner, but the page is short enough that refactoring it
+  // would probably just make it harder to understand.
   return (
     <>
     <h1>An anecdote:</h1>
