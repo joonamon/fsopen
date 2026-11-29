@@ -42,8 +42,12 @@ const App = () => {
     console.log("Anecdote number", selected, "gained one upvote!")
   }
   
+  // Not the most efficient way to do this, but certainly the simplest!
+  const bestIndex = votes.indexOf(Math.max(...votes))
+  
   return (
     <>
+    <h1>An anecdote:</h1>
     <div>
       {anecdotes[selected]}
     </div>
@@ -52,6 +56,14 @@ const App = () => {
     <p></p>
     <Button text="random anecdote" onClick={handleSelectRandom} />
     <Button text="upvote anecdote" onClick={handleUpvote} />
+    <h1>Best anecdote:</h1>
+    <div>
+      {anecdotes[bestIndex]}
+    </div>
+    <p></p>
+    <p>(Upvotes: {votes[bestIndex]})</p>
+    <p></p>
+    <i>Note: There may be more than one anecdote with the same number of upvotes as the "best anecdote".</i>
     </>
   )
 }
