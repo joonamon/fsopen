@@ -33,13 +33,25 @@ const App = () => {
     setSelected(randomSelected)
   }
   
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
+  
+  const handleUpvote = () => {
+    const votesCopy = [...votes]
+    votesCopy[selected] += 1
+    setVotes(votesCopy)
+    console.log("Anecdote number", selected, "gained one upvote!")
+  }
+  
   return (
     <>
     <div>
       {anecdotes[selected]}
     </div>
     <p></p>
+    <p>(Upvotes: {votes[selected]})</p>
+    <p></p>
     <Button text="random anecdote" onClick={handleSelectRandom} />
+    <Button text="upvote anecdote" onClick={handleUpvote} />
     </>
   )
 }
